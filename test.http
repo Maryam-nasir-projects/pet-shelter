@@ -1,0 +1,69 @@
+### 1. List all (200)
+GET http://localhost:5000/api/pets
+
+### 2. Filter (200)
+GET http://localhost:5000/api/pets?species=Cat&status=Available
+
+### 3. One pet (200)
+GET http://localhost:5000/api/pets/1
+
+### 4. Create (201)
+# @name create
+POST http://localhost:5000/api/pets
+Content-Type: application/json
+
+{"name":"Bella","species":"Dog","age":3,"arrivalDate":"2026-10-10"}
+
+### 5. Update Bella (200)
+PATCH http://localhost:5000/api/pets/{{create.response.body.$.id}}
+Content-Type: application/json
+
+{"status":"Adopted"}
+
+### 6. Delete Bella (200)
+DELETE http://localhost:5000/api/pets/{{create.response.body.$.id}}
+
+### 7. Bad species (400)
+POST http://localhost:5000/api/pets
+Content-Type: application/json
+
+{"name":"Max","species":"Lion"}
+
+### 8. Empty name (400)
+POST http://localhost:5000/api/pets
+Content-Type: application/json
+
+{"name":"   ","species":"Cat"}
+
+### 9. Bad age (400)
+POST http://localhost:5000/api/pets
+Content-Type: application/json
+
+{"name":"Max","species":"Dog","age":50}
+
+### 10. Future date (400)
+POST http://localhost:5000/api/pets
+Content-Type: application/json
+
+{"name":"Max","species":"Dog","arrivalDate":"2030-01-01"}
+
+### 11. Bad status (400)
+PATCH http://localhost:5000/api/pets/1
+Content-Type: application/json
+
+{"status":"Sold"}
+
+### 12. Nothing to update (400)
+PATCH http://localhost:5000/api/pets/1
+Content-Type: application/json
+
+{}
+
+### 13. Missing id (404)
+GET http://localhost:5000/api/pets/9999
+
+### 14. Id not a number (404)
+GET http://localhost:5000/api/pets/abc
+
+### 15. Stats (200)
+GET http://localhost:5000/api/pets/stats
